@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Penilaian Mahasiswa</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 8px 16px; cursor: pointer; }
+    #error { color: #b00020; margin-top: 16px; }
+    #hasil { margin-top: 16px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h2>Form Penilaian Mahasiswa</h2>
+
+  <label for="nama">Nama mahasiswa</label>
+  <input id="nama" type="text" placeholder="Masukkan nama">
+
+  <label for="nilai">Nilai (0–100)</label>
+  <input id="nilai" type="number" placeholder="Masukkan nilai">
+
+  <button id="btnProses">Proses Nilai</button>
+
+  <p id="error"></p>
+  <p id="hasil"></p>
+
+  <script>
+    // Function dengan parameter dan return
+    function tentukanStatus(nilai) {
+      return nilai >= 60 ? "Lulus" : "Tidak Lulus";
+    }
+
+    function prosesNilai() {
+      const nama = document.getElementById("nama").value.trim();
+      const nilaiText = document.getElementById("nilai").value.trim();
+      const error = document.getElementById("error");
+      const hasil = document.getElementById("hasil");
+
+      error.textContent = "";
+      hasil.textContent = "";
+
+      // Validasi
+      if (nama === "") {
+        error.textContent = "Nama wajib diisi!";
+        return;
+      }
+      if (nilaiText === "") {
+        error.textContent = "Nilai wajib diisi!";
+        return;
+      }
+      const nilai = Number(nilaiText);
+      if (isNaN(nilai) || nilai < 0 || nilai > 100) {
+        error.textContent = "Nilai harus berada pada rentang 0–100!";
+        return;
+      }
+
+      const status = tentukanStatus(nilai);
+      hasil.textContent = nama + " — " + nilai + " — " + status;
+    }
+
+    document.getElementById("btnProses")
+      .addEventListener("click", prosesNilai);
+  </script>
+</body>
+</html>
